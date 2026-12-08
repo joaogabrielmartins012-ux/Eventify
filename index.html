@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema para organizar eventos.">
+
+    <title>Eventify | Gerenciador de Eventos</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="topbar" id="inicio">
+        <div class="container nav-container">
+
+            <a class="brand" href="#inicio">
+                <span class="brand-icon">E</span>
+                <span>eventify<span class="brand-dot">.</span></span>
+            </a>
+
+            <nav>
+                <a href="#painel">Painel</a>
+                <a href="#cadastro">Cadastrar evento</a>
+                <a href="#eventos">Eventos</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <div>
+                <span class="eyebrow">
+                    ORGANIZAÇÃO • PLANEJAMENTO • RESULTADOS
+                </span>
+
+                <h1>Seus eventos,<br>
+                    <span>em um só lugar.</span>
+                </h1>
+
+                <p>
+                    Organize cursos, palestras e workshops com praticidade.
+                    Cadastre, acompanhe e gerencie cada atividade.
+                </p>
+
+                <a class="primary-link" href="#cadastro">
+                    + Novo evento
+                </a>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="art-circle"></div>
+
+                <div class="art-card">
+                    <span class="art-check">✓</span>
+
+                    <div>
+                        <strong>Organização em dia</strong>
+                        <small>Planeje seu próximo evento</small>
+                    </div>
+                </div>
+
+                <div class="art-date">
+                    <strong>25</strong>
+                    <span>NOV</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- INDICADORES -->
+
+        <section class="stats-grid" id="painel">
+
+            <article class="stat-card">
+                <div class="stat-icon purple">▦</div>
+
+                <div>
+                    <p>Total de eventos</p>
+                    <strong id="totalEventos">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green">✓</div>
+
+                <div>
+                    <p>Realizados</p>
+                    <strong id="eventosRealizados">0</strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon orange">◷</div>
+
+                <div>
+                    <p>Pendentes</p>
+                    <strong id="eventosPendentes">0</strong>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="content-grid">
+
+            <!-- FORMULÁRIO -->
+
+            <section class="panel form-panel" id="cadastro">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">ADICIONE À AGENDA</span>
+                        <h2>Cadastrar evento</h2>
+                    </div>
+
+                    <span class="heading-symbol">＋</span>
+                </div>
+
+                <form id="formEvento">
+
+                    <div class="field">
+                        <label for="nomeEvento">Nome do evento</label>
+
+                        <input
+                            type="text"
+                            id="nomeEvento"
+                            placeholder="Ex.: Semana de Tecnologia"
+                            required
+                            maxlength="200000"
+                        >
+                    </div>
+
+                    <div class="field-row">
+
+                        <div class="field">
+                            <label for="categoriaEvento">Categoria</label>
+
+                            <select id="categoriaEvento" required>
+                                <option value="">Selecione</option>
+                                <option value="Curso">Curso</option>
+                                <option value="Workshop">Workshop</option>
+                                <option value="Palestra">Palestra</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="dataEvento">Data do evento</label>
+
+                            <input
+                                type="date"
+                                id="dataEvento"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+                        <label for="descricaoEvento">Descrição</label>
+
+                        <textarea
+                            id="descricaoEvento"
+                            rows="4"
+                            placeholder="Conte um pouco sobre o evento..."
+                            required
+                            maxlength="240"
+                        ></textarea>
+                    </div>
+
+                    <p
+                        class="form-message"
+                        id="mensagemFormulario"
+                        role="status"
+                    ></p>
+
+                    <button
+                        class="button button-primary button-full"
+                        type="submit"
+                    >
+                        Cadastrar evento <span>→</span>
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- LISTA DE EVENTOS -->
+
+            <section class="panel events-panel" id="eventos">
+
+                <div class="section-heading events-heading">
+
+                    <div>
+                        <span class="eyebrow">SUA PROGRAMAÇÃO</span>
+                        <h2>Lista de eventos</h2>
+                    </div>
+
+                    <span class="event-count" id="contadorLista">
+                        0 eventos
+                    </span>
+
+                </div>
+
+                <!-- FILTROS -->
+
+                <div class="filters">
+
+                    <div class="field filter-field">
+                        <label for="filtroCategoria">Categoria</label>
+
+                        <select id="filtroCategoria">
+                            <option value="Todas">Todas as categorias</option>
+                            <option value="Curso">Curso</option>
+                            <option value="Workshop">Workshop</option>
+                            <option value="Palestra">Palestra</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="field filter-field">
+                        <label for="filtroSituacao">Situação</label>
+
+                        <select id="filtroSituacao">
+                            <option value="Todos">Todas</option>
+                            <option value="Pendente">Pendentes</option>
+                            <option value="Realizado">Realizados</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div
+                    class="event-list"
+                    id="listaEventos"
+                    aria-live="polite"
+                ></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        <div class="container footer-content">
+
+            <div>
+                <strong>eventify<span class="brand-dot">.</span></strong>
+
+                <p>Sistema de Gerenciamento de Eventos</p>
+            </div>
+
+            <p>
+                AV2 • Desenvolvimento Web<br>
+                <span>Integrantes: João Gabriel Martins da Silva; Ícaro Lúcio; Pedro Cesário; O outro mano</span>
+            </p>
+
+        </div>
+    </footer>
+
+</body>
+</html>
